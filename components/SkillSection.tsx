@@ -18,10 +18,7 @@ export default function SkillSection() {
   const slides = [skills.slice(0, 3), skills.slice(3, 6)];
 
   return (
-    <section
-      id='skill'
-      className='justify-center bg-white py-16 text-center'
-    >
+    <section id='skill' className='justify-center bg-white py-16 text-center'>
       <div className='custom-container mx-auto px-6'>
         <button className='rounded-full border border-gray-300 bg-white px-4 text-sm font-semibold text-black transition hover:bg-gray-100'>
           SKILL
