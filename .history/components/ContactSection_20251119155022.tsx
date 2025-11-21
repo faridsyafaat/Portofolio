@@ -1,0 +1,102 @@
+'use client';
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+
+const fadeInUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: { opacity: 1, y: 0 },
+};
+
+const Ready = () => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: '',
+    services: [] as string[],
+  });
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleServiceChange = (service: string) => {
+    setFormData((prev) => {
+      const isSelected = prev.services.includes(service);
+      return {
+        ...prev,
+        services: isSelected
+          ? prev.services.filter((s) => s !== service)
+          : [...prev.services, service],
+      };
+    });
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log('Form Submitted:', formData);
+    alert('Form submitted! ✅');
+  };
+
+  return (
+    <section className="relative flex flex-wrap items-center gap-7 overflow-hidden bg-white pt-20 pb-[180px] text-black after:absolute after:bottom-0 after:left-0 after:h-[180px] after:w-full after:bg-[url('/icon/curve-bottom.png')] after:bg-cover after:bg-no-repeat md:pt-37">
+      <div className='custom-container mx-auto justify-center px-6 text-center'>
+        <button className='rounded-full border border-gray-300 bg-white px-4 text-sm font-semibold text-black transition hover:bg-gray-100'>
+          CONTACT
+        </button>
+        <h1 className='mb-6 py-4 text-4xl font-bold text-black'>
+          Get In Touch
+        </h1>
+
+        <div className='w-[500px] rounded-2xl bg-white p-6 shadow-lg'>
+          {/* Name */}
+          <div className='mb-4'>
+             <label className='text-semi-bold mb-1 block text-left text-xl text-neutral-950'>Name</label>
+            <input
+              type='text'
+              name='name'
+              placeholder='Enter your name'
+              value={formData.name}
+              onChange={handleChange}
+              className='w-full rounded-xl border border-gray-300 px-4 py-2 outline-none focus:ring-2 focus:ring-orange-400'
+              required
+            />
+          </div>
+
+          {/* Email */}
+          <div className='mb-4'>
+             <label className='text-semi-bold mb-1 block text-left text-xl text-neutral-950'>
+            <input
+              type='email'
+              name='email'
+              placeholder='Enter your email'
+              value={formData.email}
+              onChange={handleChange}
+              className='w-full rounded-xl border border-gray-300 px-4 py-2 outline-none focus:ring-2 focus:ring-orange-400'
+              required
+            />
+          </div>
+
+          {/* Message */}
+          <div className='mb-4'>
+            <label className='text-semi-bold mb-1 block text-left text-xl text-neutral-950'>
+              Message
+            </label>
+            <textarea
+              name='message'
+              placeholder='Enter your message'
+              value={formData.message}
+              onChange={handleChange}
+              rows={4}
+              className='w-full resize-none rounded-xl border border-gray-300 px-4 py-2 outline-none focus:ring-2 focus:ring-orange-400'
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Ready;

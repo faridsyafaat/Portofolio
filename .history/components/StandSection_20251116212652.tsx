@@ -1,0 +1,38 @@
+'use client';
+import Image from 'next/image';
+import { Check } from 'lucide-react';
+
+export default function StandSection() {
+  return (
+    <section
+      id='About'
+      className='custom-container bg-base-white justify-center text-center'
+    >
+      <button className='rounded-full border border-gray-300 bg-white px-4 text-sm font-semibold text-black transition hover:bg-gray-100'>
+        COMPARASION
+      </button>
+      <h1 className='mb-6 py-4 text-4xl font-bold text-black'>
+        Why I Stand Out
+      </h1>
+
+      {/* DESKTOP: 2 kolom */}
+      <div
+        className='grid grid-cols-1 gap-4 rounded-xl p-4 md:w-1/2'
+        style={{ background: 'linear-gradient(to bottom, #9747FF, #1179FC)' }}
+      >
+        <div>
+          <div className='flex items-center justify-center gap-2'>
+            <Check className='h-6 w-6 text-white' />
+            <p className='text-xl text-white'>React Expert</p>
+            <Check className='h-6 w-6 text-white' />
+            <p className='text-xl text-white'>Precise Website Implementation</p>
+            <Check className='h-6 w-6 text-white' />
+            <p className='text-xl text-white'>TypeScript Proficiency</p>
+            <Check className='h-6 w-6 text-white' />
+            <p className='text-xl text-white'>Clean, Maintainable Code</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

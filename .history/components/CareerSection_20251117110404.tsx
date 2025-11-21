@@ -1,0 +1,46 @@
+'use client';
+
+export default function CareerSection() {
+  return (
+    <section id='Career' className='bg-white py-16'>
+      <div className='custom-container mx-auto justify-center px-6 text-center'>
+        <button className='rounded-full border border-gray-300 bg-white px-4 text-sm font-semibold text-black transition hover:bg-gray-100'>
+          WORK EXPERIENCE
+        </button>
+        <h1 className='mb-6 py-4 text-4xl font-bold text-black'>
+          Profesional Career
+        </h1>
+
+        {/* Career */}
+        <div className='grid w-full grid-cols-[215px_1fr_2fr] items-center gap-6 rounded-xl border border-gray-200 p-6'>
+          {/* KIRI – Gradient box */}
+          <div
+            className='flex h-[100px] w-[100px] items-center justify-center rounded-xl text-xl font-semibold text-white'
+            style={{
+              background: 'linear-gradient(to right, #9747FF, #1179FC)',
+            }}
+          >
+            2021 – 2024
+          </div>
+
+          {/* TENGAH – Job & Icon */}
+          <div className='flex flex-col gap-3'>
+            <h2 className='text-xl font-bold text-black'>Frontend Developer</h2>
+            <div className='flex items-center gap-2'>
+              <img src='/icon/slack.png' width={35} alt='Slack' />
+              <span className='font-medium text-gray-800'>Slack</span>
+            </div>
+          </div>
+
+          {/* KANAN – Deskripsi */}
+          <div>
+            <p className='text-sm leading-relaxed text-gray-600'>
+              Guided a team of developers in creating complex web applications.
+              Spearheaded the development, increasing customer retention by 30%.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
